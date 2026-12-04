@@ -109,6 +109,9 @@ def phrase_regex(phrases):
 ROLE_RE = phrase_regex(config.ROLE_KEYWORDS)
 HIRING_RE = phrase_regex(config.HIRING_PHRASES)
 EXCLUDE_RE = phrase_regex(config.EXCLUDE_PHRASES)
+NICHE_RE = phrase_regex(getattr(config, "NICHE_KEYWORDS", []))
+ACRONYMS = {"ai": "AI", "ugc": "UGC", "dtc": "DTC", "d2c": "D2C", "vfx": "VFX",
+            "2d": "2D", "3d": "3D", "ads": "ads"}
 
 
 def norm(s):
@@ -116,7 +119,7 @@ def norm(s):
 
 
 def make_job(source, uid, title, url, posted, text="", company="", location="",
-             salary="", social=False, author=""):
+             salary="", social=False, author="", details=""):
     return {
         "id": "%s:%s" % (source, uid),
         "source": source,
@@ -129,6 +132,7 @@ def make_job(source, uid, title, url, posted, text="", company="", location="",
         "salary": clean_text(salary),
         "social": social,
         "author": author,
+        "details": clean_text(details),
     }
 
 
@@ -181,7 +185,7 @@ def from_himalayas(state):
                 "Himalayas", j.get("guid") or j.get("applicationLink"), j.get("title"),
                 j.get("applicationLink") or j.get("guid"), j.get("pubDate"),
                 text=j.get("excerpt", ""), company=j.get("companyName"),
-                location=loc, salary=sal.strip()))
+                location=loc, salary=sal.strip(), details=j.get("description", "")))
     return jobs
 
 
@@ -197,7 +201,8 @@ def from_remoteok(state):
             "Remote OK", j.get("id"), j.get("position"), j.get("url"),
             j.get("epoch") or j.get("date"),
             text=" ".join(j.get("tags") or []), company=j.get("company"),
-            location=j.get("location") or "Remote", salary=sal))
+            location=j.get("location") or "Remote", salary=sal,
+            details=j.get("description", "")))
     return jobs
 
 
@@ -228,7 +233,8 @@ def from_jobicy(state):
         jobs.append(make_job(
             "Jobicy", j.get("id"), j.get("jobTitle"), j.get("url"), j.get("pubDate"),
             text=j.get("jobExcerpt", ""), company=j.get("companyName"),
-            location=j.get("jobGeo") or "Remote", salary=sal.strip()))
+            location=j.get("jobGeo") or "Remote", salary=sal.strip(),
+            details=j.get("jobDescription", "")))
     return jobs
 
 
@@ -243,7 +249,7 @@ def from_remotive(state):
             j.get("publication_date"), text=" ".join(j.get("tags") or []),
             company=j.get("company_name"),
             location=j.get("candidate_required_location") or "Remote",
-            salary=j.get("salary") or ""))
+            salary=j.get("salary") or "", details=j.get("description", "")))
     state.setdefault("last_fetch", {})["remotive"] = NOW.isoformat()
     return jobs
 
@@ -290,6 +296,56 @@ def dedupe_keys(job):
     return keys
 
 
+def mark_niche(job):
+    """Flag 🔥 best matches: jobs that also mention your DTC / ads / AI niche."""
+    hits = []
+    if NICHE_RE:
+        for m in NICHE_RE.finditer(" ".join([job["title"], job["text"], job["details"]])):
+            word = m.group(0).lower()
+            word = ACRONYMS.get(word, word)
+            if word.lower() not in [h.lower() for h in hits]:
+                hits.append(word)
+    job["why"] = hits[:6]
+    job["best"] = bool(hits)
+
+
+# ----------------------------------------------------------------- pitch
+
+def nice_case(phrase):
+    return " ".join(ACRONYMS.get(w.lower(), w) for w in phrase.split())
+
+
+def with_article(phrase):
+    first = phrase.strip().lower()
+    an = first[:1] in "aeio" or first.split(" ")[0] in ("ai", "ux", "hr")
+    return ("an " if an else "a ") + phrase.strip()
+
+
+def build_pitch(job):
+    template = getattr(config, "PITCH_TEMPLATE", "")
+    if not template:
+        return ""
+    if job["social"]:
+        m = ROLE_RE.search(job["text"]) if ROLE_RE else None
+        role = with_article(nice_case(m.group(0).lower())) if m else "some help with your videos"
+        company = "your brand"
+        greeting = "Hi there"
+    else:
+        title = re.sub(r"\s*[\(\[].*?[\)\]]", "", job["title"]).strip() or job["title"]
+        role = with_article(title)
+        company = job["company"] or "your brand"
+        greeting = "Hi %s team" % job["company"] if job["company"] else "Hi there"
+    out = template
+    for key, val in (("{greeting}", greeting), ("{role}", role), ("{company}", company)):
+        out = out.replace(key, val)
+    return out[:1900]
+
+
+def wants_pitch(job):
+    mode = str(getattr(config, "PITCH_FOR", "best")).lower()
+    return mode == "all" or (mode == "best" and job["best"])
+
+
 # ----------------------------------------------------------------- discord
 
 def discord_post(webhook, payload):
@@ -320,30 +376,50 @@ def to_embed(job):
     else:
         title = "💼 " + job["title"]
         desc = job["text"][:300]
+    if job.get("best"):
+        title = "🔥 BEST MATCH · " + title[2:].strip()
     embed = {
         "title": title[:256],
         "url": job["url"],
         "description": desc,
-        "color": SOURCE_COLORS.get(job["source"], 0x5865F2),
+        "color": 0xF5B700 if job.get("best") else SOURCE_COLORS.get(job["source"], 0x5865F2),
         "footer": {"text": "Source: " + job["source"]},
         "fields": [],
     }
     for name, key in (("Company", "company"), ("Location", "location"), ("Salary", "salary")):
         if job.get(key):
             embed["fields"].append({"name": name, "value": job[key][:200], "inline": True})
+    if job.get("why"):
+        embed["fields"].append({"name": "Why it's a match",
+                                "value": ", ".join(job["why"])[:200], "inline": False})
     if job["posted"]:
         embed["timestamp"] = job["posted"].isoformat()
     return embed
 
 
 def send_jobs(webhook, jobs, extra_count):
-    for i in range(0, len(jobs), 5):  # 5 per message keeps under Discord's 6000-character limit
-        chunk = jobs[i:i + 5]
-        payload = {"username": "Job Alerts", "embeds": [to_embed(j) for j in chunk]}
-        if i == 0:
-            payload["content"] = "**%d new creative job%s found**" % (
-                len(jobs) + extra_count, "" if len(jobs) + extra_count == 1 else "s")
-        discord_post(webhook, payload)
+    total = len(jobs) + extra_count
+    best = sum(1 for j in jobs if j.get("best"))
+    header = "**%d new job%s found**" % (total, "" if total == 1 else "s")
+    if best:
+        header += " · 🔥 %d best match%s" % (best, "" if best == 1 else "es")
+    discord_post(webhook, {"username": "Job Alerts", "content": header})
+    time.sleep(1)
+
+    # Jobs with a pitch go one per message: the pitch is the message text, so
+    # long-press → Copy Text copies just the pitch. The rest go 5 per message
+    # (keeps under Discord's 6000-character limit).
+    batch = []
+    for job in jobs:
+        if wants_pitch(job):
+            discord_post(webhook, {"username": "Job Alerts", "content": build_pitch(job),
+                                   "embeds": [to_embed(job)]})
+            time.sleep(1)
+        else:
+            batch.append(job)
+    for i in range(0, len(batch), 5):
+        discord_post(webhook, {"username": "Job Alerts",
+                               "embeds": [to_embed(j) for j in batch[i:i + 5]]})
         time.sleep(1)
     if extra_count:
         discord_post(webhook, {"username": "Job Alerts", "content":
@@ -355,12 +431,16 @@ def send_jobs(webhook, jobs, extra_count):
 def print_jobs(jobs, extra_count):
     for j in jobs:
         when = j["posted"].strftime("%Y-%m-%d %H:%M") if j["posted"] else "?"
-        print("\n[%s] %s  (%s)" % (j["source"], j["title"], when))
+        print("\n%s[%s] %s  (%s)" % ("🔥 " if j.get("best") else "", j["source"], j["title"], when))
         if j["company"]:
             print("   Company: " + j["company"])
+        if j.get("why"):
+            print("   Why: " + ", ".join(j["why"]))
         if j["social"]:
             print("   " + j["text"][:200].replace("\n", " "))
         print("   " + (j["url"] or ""))
+        if wants_pitch(j) and "--show-pitch" in sys.argv:
+            print("   --- pitch ---\n   " + build_pitch(j).replace("\n", "\n   "))
     if extra_count:
         print("\n…and %d more" % extra_count)
 
@@ -426,6 +506,9 @@ def main():
     for job in found:
         if not is_match(job):
             continue
+        mark_niche(job)
+        if getattr(config, "ONLY_NICHE_MATCHES", False) and not job["best"]:
+            continue
         keys = dedupe_keys(job)
         if any(k in state["seen"] or k in run_keys for k in keys):
             continue
@@ -433,7 +516,8 @@ def main():
         new_jobs.append(job)
 
     oldest = datetime(1970, 1, 1, tzinfo=timezone.utc)
-    new_jobs.sort(key=lambda j: j["posted"] or oldest, reverse=True)
+    # 🔥 best matches first, newest first within each group
+    new_jobs.sort(key=lambda j: (j["best"], j["posted"] or oldest), reverse=True)
     limit = config.FIRST_RUN_MAX if first_run else config.MAX_ALERTS_PER_RUN
     to_send, extra = new_jobs[:limit], max(0, len(new_jobs) - limit)
     if first_run:

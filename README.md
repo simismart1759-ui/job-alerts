@@ -44,6 +44,17 @@ X (Twitter) isn't included because reading posts from X requires a paid develope
 
 ---
 
+## 🔥 Best matches and ready-to-send pitches
+
+A job that matches your role keywords **and** mentions your niche (DTC, ecommerce,
+paid social, UGC, AI video tools, AI workflows; see `NICHE_KEYWORDS` in `config.py`)
+is a **🔥 BEST MATCH**. It's sent first, in gold, with a "Why it's a match" line.
+
+Each best match also comes with a **pitch written for that job** (company name and
+role filled in). In Discord, long-press (phone) or right-click (computer) the message
+→ **Copy Text**, then paste it where you apply. Edit `PITCH_TEMPLATE` in `config.py`
+once to add your portfolio link, name and contact details.
+
 ## Changing what you get alerted on
 
 Everything is in **`config.py`**, and each section has a plain-English note.
