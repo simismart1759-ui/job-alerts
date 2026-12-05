@@ -1,6 +1,6 @@
 {
  "last_fetch": {
-  "remotive": "2026-12-05T02:45:18.970816+00:00"
+  "remotive": "2026-12-05T09:37:22.587518+00:00"
  },
  "seen": {
   "Bluesky:at://did:plc:223yxsx3ifr4vghg36hi3w4a/app.bsky.feed.post/3n3uiy6di7k2k": "2026-12-04T19:51:49.163849+00:00",
@@ -31,6 +31,7 @@
   "Bluesky:at://did:plc:q3i2er4pxjaqczzkpdyfkbod/app.bsky.feed.post/3n3rbqh47tu2b": "2026-12-04T13:33:00.113632+00:00",
   "Bluesky:at://did:plc:q3i2er4pxjaqczzkpdyfkbod/app.bsky.feed.post/3n3s6afvb222w": "2026-12-04T13:33:00.113632+00:00",
   "Bluesky:at://did:plc:q3i2er4pxjaqczzkpdyfkbod/app.bsky.feed.post/3n3ulehoy5x2w": "2026-12-04T20:39:27.420912+00:00",
+  "Bluesky:at://did:plc:q3i2er4pxjaqczzkpdyfkbod/app.bsky.feed.post/3n3vymgfwi32i": "2026-12-05T09:37:22.587518+00:00",
   "Bluesky:at://did:plc:rel2qafqegha7s3ufp53ccqd/app.bsky.feed.post/3n3osx6ph4j2m": "2026-12-04T13:33:00.113632+00:00",
   "Bluesky:at://did:plc:ri7vvxl5d5msgrlp2conwve4/app.bsky.feed.post/3n3rpogg2v22u": "2026-12-04T13:33:00.113632+00:00",
   "Bluesky:at://did:plc:ri7vvxl5d5msgrlp2conwve4/app.bsky.feed.post/3n3twizhdr42n": "2026-12-04T14:41:16.027740+00:00",
@@ -43,6 +44,7 @@
   "Bluesky:at://did:plc:ytokggnl4ccd7zbdpmuinemi/app.bsky.feed.post/3n3owbuv52q2i": "2026-12-04T13:33:00.113632+00:00",
   "Himalayas:https://himalayas.app/companies/blurb-inc/jobs/motion-graphic-designer-freelance": "2026-12-04T13:33:00.113632+00:00",
   "Himalayas:https://himalayas.app/companies/electrify-video-partners/jobs/video-editor-freelancer-fireship": "2026-12-04T13:33:00.113632+00:00",
+  "Himalayas:https://himalayas.app/companies/insomniac-games/jobs/senior-animator-cinematics-facial-contract": "2026-12-05T09:37:22.587518+00:00",
   "Himalayas:https://himalayas.app/companies/micro1/jobs/ai-video-evaluator": "2026-12-04T22:22:48.087530+00:00",
   "Himalayas:https://himalayas.app/companies/money/jobs/director-of-content-creator-sponsorships": "2026-12-04T13:33:00.113632+00:00",
   "Himalayas:https://himalayas.app/companies/netease-games/jobs/senior-lead-gameplay-animator-3c-fps": "2026-12-04T13:33:00.113632+00:00",
@@ -51,6 +53,7 @@
   "Himalayas:https://himalayas.app/companies/right-side-up/jobs/performance-creative-strategy-consultant": "2026-12-04T14:41:16.027740+00:00",
   "Himalayas:https://himalayas.app/companies/rubyplay/jobs/lead-animator": "2026-12-04T13:33:00.113632+00:00",
   "Himalayas:https://himalayas.app/companies/scalejet/jobs/ugc-program-manager-social-performance-creative-7910739108": "2026-12-04T17:41:59.434691+00:00",
+  "Himalayas:https://himalayas.app/companies/sterry/jobs/video-editor-322696070": "2026-12-05T09:37:22.587518+00:00",
   "Himalayas:https://himalayas.app/companies/valkental/jobs/junior-creative-strategist-video-ads-fur-meta-m-w-d": "2026-12-04T14:41:16.027740+00:00",
   "Himalayas:https://himalayas.app/companies/vaynermedia/jobs/content-creator": "2026-12-04T13:33:00.113632+00:00",
   "Jobicy:166922": "2026-12-04T13:33:00.113632+00:00",
@@ -65,13 +68,16 @@
   "job:motion graphic designer freelance|blurb inc": "2026-12-04T13:33:00.113632+00:00",
   "job:performance creative designer in m w d teilzeit vollzeit remote deutsch|noelie deutschland distribution gmbh co kg": "2026-12-04T17:41:59.434691+00:00",
   "job:performance creative strategy consultant|right side up": "2026-12-04T14:41:16.027740+00:00",
+  "job:senior animator cinematics facial contract|insomniac games": "2026-12-05T09:37:22.587518+00:00",
   "job:senior lead gameplay animator 3c fps|netease games": "2026-12-04T13:33:00.113632+00:00",
   "job:ugc program manager social performance creative|scalejet": "2026-12-04T17:41:59.434691+00:00",
   "job:video editor freelancer fireship|electrify video partners": "2026-12-04T13:33:00.113632+00:00",
+  "job:video editor|sterry": "2026-12-05T09:37:22.587518+00:00",
   "text:3 clients asked for social media content help this week 1 a client is hiring a social media community manager 2 a client": "2026-12-04T20:39:27.420912+00:00",
   "text:3 clients asked for video editing motion help this week 1 a client needs a long term editor for college 2 client needs a": "2026-12-04T13:33:00.113632+00:00",
   "text:3 clients asked for video editing motion help this week 1 a client needs a videographer for daily hire in dubai 2 need a": "2026-12-04T13:33:00.113632+00:00",
   "text:3 clients asked for video editing motion help this week 1 a client needs experienced video editors for 2 a client is loo": "2026-12-04T13:33:00.113632+00:00",
+  "text:3 clients asked for video editing motion help this week 1 looking for video editors to work on a historical 2 a client n": "2026-12-05T09:37:22.587518+00:00",
   "text:animation vfx motion design jobs hiring now integrated designer motion ooh reflex media remote united states lead vfx ar": "2026-12-04T14:41:16.027740+00:00",
   "text:animation vfx motion design jobs hiring now senior 2d motion designer cd projekt red motion graphics designer and animat": "2026-12-04T13:33:00.113632+00:00",
   "text:arc forge is hiring an animator for their new 4 player coop fps horror action game set in canada remote contract canada ": "2026-12-04T13:33:00.113632+00:00",
