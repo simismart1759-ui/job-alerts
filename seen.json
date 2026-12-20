@@ -1,6 +1,6 @@
 {
  "last_fetch": {
-  "remotive": "2026-12-20T10:22:53.402478+00:00"
+  "remotive": "2026-12-20T16:38:50.598989+00:00"
  },
  "seen": {
   "Bluesky:at://did:plc:223yxsx3ifr4vghg36hi3w4a/app.bsky.feed.post/3n3uiy6di7k2k": "2026-12-04T19:51:49.163849+00:00",
@@ -237,6 +237,7 @@
   "Mastodon:https://mastodon.social/ap/users/117749735400760163/statuses/117774000123716856": "2026-12-12T15:19:28.323613+00:00",
   "Mastodon:https://mastodon.social/ap/users/117749735400760163/statuses/117799480464652159": "2026-12-17T03:19:32.849583+00:00",
   "We Work Remotely:https://weworkremotely.com/remote-jobs/apryse-videographer": "2026-12-08T20:28:06.998517+00:00",
+  "We Work Remotely:https://weworkremotely.com/remote-jobs/garden3d-motion-designer": "2026-12-20T16:38:50.598989+00:00",
   "We Work Remotely:https://weworkremotely.com/remote-jobs/lunavia-ai-drama-video-editor-2-5k-3k-mo-base-of-ad-spend-uncapped": "2026-12-07T14:50:19.299060+00:00",
   "We Work Remotely:https://weworkremotely.com/remote-jobs/pendo-creative-producer": "2026-12-07T18:45:22.610853+00:00",
   "We Work Remotely:https://weworkremotely.com/remote-jobs/pinterest-staff-motion-designer-design-innovation": "2026-12-08T19:31:45.097917+00:00",
@@ -283,6 +284,7 @@
   "job:lead animator|rubyplay": "2026-12-04T13:33:00.113632+00:00",
   "job:manager revops business automation ai workflows gtm systems|twilio": "2026-12-08T06:43:13.733725+00:00",
   "job:motion designer freelance|evolving web": "2026-12-16T07:38:23.402657+00:00",
+  "job:motion designer|garden3d": "2026-12-20T16:38:50.598989+00:00",
   "job:motion graphic designer freelance|blurb inc": "2026-12-04T13:33:00.113632+00:00",
   "job:motion graphics designer product editorial|the global talent co": "2026-12-12T06:50:15.110911+00:00",
   "job:on call video editor argentina contractor pool|udacity": "2026-12-06T06:28:08.189527+00:00",
